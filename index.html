@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Guider - A Guide for New Students | SAGE UNIVERSITY BHOPAL</title>
+<style>
+  /* =========================================
+     CAMPUS GUIDER - Single File Website
+     Made for First Year Micro Project
+     ========================================= */
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ---------- Navigation Bar ---------- */
+  nav {
+    background: var(--primary);
+    color: white;
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  nav .logo {
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  nav .logo span { font-size: 28px; }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.3s;
+  }
+  nav ul li a:hover { opacity: 0.75; }
+
+  /* ---------- Hero Section ---------- */
+  .hero {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+  }
+  .hero p {
+    font-size: 20px;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    opacity: 0.95;
+  }
+  .hero button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    font-size: 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+
+  /* ---------- Sections ---------- */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+  section h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+  }
+  section .subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  /* ---------- Cards Grid ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+    border-top: 4px solid var(--primary);
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  }
+  .card .icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    font-size: 19px;
+  }
+  .card p { color: var(--muted); font-size: 15px; }
+
+  /* ---------- Table (Timetable) ---------- */
+  table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  th, td {
+    padding: 12px 14px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  th {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+  }
+  tr:nth-child(even) { background: #f1f5f9; }
+  tr:hover { background: #e0e7ff; }
+
+  /* ---------- Contacts ---------- */
+  .contact-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .contact-item {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    border-left: 5px solid var(--accent);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .contact-item h4 { color: var(--primary-dark); margin-bottom: 4px; }
+  .contact-item .role { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+  .contact-item .info { font-size: 14px; }
+  .contact-item .info strong { color: var(--text); }
+
+  /* ---------- FAQ ---------- */
+  .faq-item {
+    background: white;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .faq-question {
+    padding: 16px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    transition: background 0.2s;
+  }
+  .faq-question:hover { background: #f1f5f9; }
+  .faq-question .arrow { transition: transform 0.3s; font-size: 18px; }
+  .faq-item.active .arrow { transform: rotate(180deg); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 20px;
+    color: var(--muted);
+  }
+  .faq-item.active .faq-answer {
+    max-height: 200px;
+    padding: 0 20px 16px 20px;
+  }
+
+  /* ---------- Rules ---------- */
+  .rules-list {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .rules-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    list-style: none;
+    position: relative;
+    padding-left: 30px;
+  }
+  .rules-list li:last-child { border-bottom: none; }
+  .rules-list li::before {
+    content: "✓";
+    color: var(--success);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    font-size: 18px;
+  }
+
+  /* ---------- Map Section ---------- */
+  .map-wrapper {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .campus-map {
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    margin: 0 auto;
+    background: #e0f2fe;
+    border-radius: 10px;
+    position: relative;
+    border: 2px dashed var(--primary);
+  }
+  .map-marker {
+    position: absolute;
+    background: var(--danger);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+  }
+  .map-marker:hover { transform: scale(1.15); z-index: 5; }
+  .marker-library { top: 20%; left: 15%; background: #2563eb; }
+  .marker-cafeteria { top: 60%; left: 30%; background: #f59e0b; }
+  .marker-hostel { top: 30%; left: 65%; background: #10b981; }
+  .marker-cse { top: 70%; left: 70%; background: #8b5cf6; }
+  .marker-admin { top: 15%; left: 45%; background: #ef4444; }
+  .marker-sports { top: 80%; left: 12%; background: #06b6d4; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--text);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+  }
+  footer p { margin-bottom: 8px; }
+  footer a { color: #93c5fd; text-decoration: none; }
+
+  /* ---------- Search Bar ---------- */
+  .search-bar {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .search-bar input {
+    padding: 12px 18px;
+    width: 90%;
+    max-width: 400px;
+    border: 2px solid var(--border);
+    border-radius: 25px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .search-bar input:focus { border-color: var(--primary); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 32px; }
+    .hero p { font-size: 16px; }
+    nav { flex-direction: column; gap: 12px; }
+    nav ul { gap: 12px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span>🎓</span> Campus Guider</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#map">Map</a></li>
+    <li><a href="#contacts">Contacts</a></li>
+    <li><a href="#timetable">Timetable</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#rules">Rules</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id=\"home\">
+  <h1>Welcome to SAGE University Bhopal</h1>
+  <p>Your one-stop guide as a new student. Find your classrooms, contacts, events, and everything you need to settle in smoothly!</p>
+  <button onclick="document.getElementById('map').scrollIntoView({behavior:'smooth'})">Explore Campus</button>
+</header>
+
+<section id="map">
+  <h2>🗺️ Campus Map & Locations</h2>
+  <p class="subtitle">Hover over each marker to know the place. Click for more info.</p>
+  <div class="map-wrapper">
+    <div class="campus-map">
+      <div class="map-marker marker-library" onclick="alert('📚 Central Library: 1st Floor, Block A. Timings: 8 AM - 8 PM')">📚 Library</div>
+      <div class="map-marker marker-cafeteria" onclick="alert('🍔 Cafeteria: Ground Floor, Block C. Timings: 8 AM - 9 PM')">🍔 Cafeteria</div>
+      <div class="map-marker marker-hostel" onclick="alert('🏠 Hostel Block: Boys & Girls hostels available. Contact warden for details.')">🏠 Hostel</div>
+      <div class="map-marker marker-cse" onclick="alert('💻 CSE Department: Block B, 2nd Floor')">💻 CSE Dept</div>
+      <div class="map-marker marker-admin" onclick="alert('🏢 Admin Office: Block A, Ground Floor. Timings: 9 AM - 5 PM')">🏢 Admin</div>
+      <div class="map-marker marker-sports" onclick="alert('⚽ Sports Ground: Behind Block D. Open till 7 PM')">⚽ Sports</div>
+    </div>
+  </div>
+
+  <br>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Central Library</h3>
+      <p>Over 50,000 books, journals, and digital resources. Free Wi-Fi available.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🍔</div>
+      <h3>Cafeteria</h3>
+      <p>Affordable meals, snacks, and beverages. Veg & Non-veg options available.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏠</div>
+      <h3>Hostel Facility</h3>
+      <p>Separate hostels for boys and girls with mess, Wi-Fi, and 24x7 security.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚽</div>
+      <h3>Sports Complex</h3>
+      <p>Cricket, football, basketball, badminton, and indoor games.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧪</div>
+      <h3>Laboratories</h3>
+      <p>Modern labs for all departments — well-equipped with latest technology.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏥</div>
+      <h3>Medical Centre</h3>
+      <p>On-campus medical facility for emergencies. Available 24x7.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" style="background: #eef2ff; max-width: 100%; padding: 60px 0;">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+    <h2>📞 Important Contacts</h2>
+    <p class="subtitle">Reach out anytime you need help.</p>
+    <div class="contact-list">
+      <div class="contact-item">
+        <h4>Dr. NAVEEN DHINGRA</h4>
+        <div class="role">registrar</div>
+        <div class="info"><strong>📧</strong> principal@sageuniversity.edu.in<br><strong>📱</strong> +91 98765 43210</div>
+      </div>
+      <div class="contact-item">
+        <h4>Prof. NITYA KHARE</h4>
+        <div class="role">HOD - Computer Science</div>
+        <div class="info"><strong>📧</strong> hod.cse@sageuniversity.edu.in<br><strong>📱</strong> +91 98765 11111</div>
+      </div>
+      <div class="contact-item">
+        <h4>Mr. NIKHIL CHAURASIYA</h4>
+        <div class="role">Admin Officer</div>
+        <div class="info"><strong>📧</strong> admin@sageuniversity.edu.in<br><strong>📱</strong> +91 98765 22222</div>
+      </div>
+      <div class="contact-item">
+        <h4>Ms. Priya Nair</h4>
+        <div class="role">Student Helpdesk</div>
+        <div class="info"><strong>📧</strong> helpdesk@sageuniversity.edu.in<br><strong>📱</strong> +91 98765 33333</div>
+      </div>
+      <div class="contact-item">
+        <h4>Hostel Warden (Boys)</h4>
+        <div class="role">Boys Hostel In-charge</div>
+        <div class="info"><strong>📱</strong> +91 98765 44444</div>
+      </div>
+      <div class="contact-item">
+        <h4>Hostel Warden (Girls)</h4>
+        <div class="role">Girls Hostel In-charge</div>
+        <div class="info"><strong>📱</strong> +91 98765 55555</div>
+      </div>
+      <div class="contact-item">
+        <h4>Library Help</h4>
+        <div class="role">Librarian</div>
+        <div class="info"><strong>📧</strong> library@sageuniversity.edu.in<br><strong>📱</strong> +91 98765 66666</div>
+      </div>
+      <div class="contact-item" style="border-left-color: var(--danger);">
+        <h4>Emergency / Security</h4>
+        <div class="role">24x7 Security Helpline</div>
+        <div class="info"><strong>📱</strong> +91 98765 99999</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timetable">
+  <h2>🕒 Class Timetable (1st Year - CSE)</h2>
+  <p class="subtitle">A sample weekly schedule. Check notice board for updates.</p>
+  <div style="overflow-x:auto;">
+    <table>
+      <tr>
+        <th>Time</th>
+        <th>Monday</th>
+        <th>Tuesday</th>
+        <th>Wednesday</th>
+        <th>Thursday</th>
+        <th>Friday</th>
+      </tr>
+      <tr><td>9:00 - 10:00</td><td>Maths</td><td>Physics</td><td>C Programming</td><td>English</td><td>Maths</td></tr>
+      <tr><td>10:00 - 11:00</td><td>Physics</td><td>Chemistry</td><td>Maths</td><td>C Programming</td><td>Physics</td></tr>
+      <tr><td>11:00 - 11:15</td><td colspan="5" style="background:#fef3c7;">☕ Short Break</td></tr>
+      <tr><td>11:15 - 12:15</td><td>C Programming</td><td>Maths</td><td>Physics</td><td>Chemistry</td><td>English</td></tr>
+      <tr><td>12:15 - 1:15</td><td>English</td><td>C Programming Lab</td><td>Chemistry Lab</td><td>Maths</td><td>Physics Lab</td></tr>
+      <tr><td>1:15 - 2:00</td><td colspan="5" style="background:#fef3c7;">🍴 Lunch Break</td></tr>
+      <tr><td>2:00 - 4:00</td><td>Physics Lab</td><td>C Programming Lab</td><td>Sports / Library</td><td>Chemistry Lab</td><td>Project Work</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="events" style="background: #fff7ed; max-width: 100%; padding: 60px 0;">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+    <h2>🎉 Upcoming Events & Clubs</h2>
+    <p class="subtitle">Get involved and make the most of your campus life!</p>
+    <div class="grid">
+      <div class="card" style="border-top-color: #ef4444;">
+        <div class="icon">🎭</div>
+        <h3>Freshers' Welcome</h3>
+        <p><strong>Date:</strong> 15th August<br>Cultural fest to welcome new students.</p>
+      </div>
+      <div class="card" style="border-top-color: #f59e0b;">
+        <div class="icon">💻</div>
+        <h3>TechFest 2026</h3>
+        <p><strong>Date:</strong> 10th-12th September<br>Coding contests, hackathons, project expo.</p>
+      </div>
+      <div class="card" style="border-top-color: #10b981;">
+        <div class="icon">🏃</div>
+        <h3>Annual Sports Meet</h3>
+        <p><strong>Date:</strong> 25th October<br>Inter-department sports competitions.</p>
+      </div>
+      <div class="card" style="border-top-color: #8b5cf6;">
+        <div class="icon">🎵</div>
+        <h3>Music & Dance Club</h3>
+        <p>Join the cultural team. Weekly practices every Saturday.</p>
+      </div>
+      <div class="card" style="border-top-color: #06b6d4;">
+        <div class="icon">📷</div>
+        <h3>Photography Club</h3>
+        <p>Explore your creative side. Photo walks every weekend.</p>
+      </div>
+      <div class="card" style="border-top-color: #ec4899;">
+        <div class="icon">🤖</div>
+        <h3>Robotics Club</h3>
+        <p>Build robots and participate in competitions across India.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>❓ Frequently Asked Questions</h2>
+  <p class="subtitle">Quick answers to common questions from new students.</p>
+  <div class="search-bar">
+    <input type="text" id="faqSearch" placeholder="🔍 Search FAQs..." onkeyup="searchFAQ()" />
+  </div>
+  <div id="faqContainer">
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        Where do I collect my ID card and books? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-answer">Visit the Admin Office in Block A on the ground floor with your admission receipt. ID cards are issued within 3-4 working days.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        How do I apply for the hostel? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-answer">Contact the hostel warden or apply online through the student portal. Submit the required documents and fee receipt.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        Is Wi-Fi available on campus? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-answer">Yes! Free Wi-Fi is available in the library, classrooms, hostel, and most common areas. Login credentials are shared by IT support.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        What are the library timings? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-answer">The library is open from 8:00 AM to 8:00 PM on weekdays and 9:00 AM to 5:00 PM on Saturdays. Closed on Sundays.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        How can I join a club or society? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-answer">Each club holds recruitment drives during the first month. Watch out for posters or contact the club coordinators directly.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        Whom should I contact in case of emergency? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-answer">Call the 24x7 Security Helpline at +91 98765 99999 or visit the medical centre for health emergencies.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        Are bus services available? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-answer">Yes, college buses run on multiple routes within the city. Bus pass can be obtained from the transport office in Block A.</div>
+    </div>
+  </div>
+</section>
+
+<section id="rules" style="background: #f0fdf4; max-width: 100%; padding: 60px 0;">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+    <h2>📜 Campus Rules & Guidelines</h2>
+    <p class="subtitle">Follow these to make your stay smooth and pleasant.</p>
+    <ul class="rules-list">
+      <li>Always wear your ID card while on campus.</li>
+      <li>Maintain silence in the library and computer labs.</li>
+      <li>Attendance must be 75% or above to appear in exams.</li>
+      <li>Ragging is strictly prohibited — report to anti-ragging cell immediately.</li>
+      <li>Mobile phones should be on silent mode during lectures.</li>
+      <li>Keep the campus clean — use dustbins, don't litter.</li>
+      <li>Be respectful to faculty, staff, and fellow students.</li>
+      <li>Smoking, alcohol, and any banned substances are strictly forbidden.</li>
+      <li>Hostel students must return before 9:00 PM (curfew).</li>
+      <li>Follow the dress code on examination days and official functions.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p><strong>SAGE University Bhopal</strong></p>
+  <p>📍 123, Knowledge Avenue, Education City, India - 560001</p>
+  <p>📧 info@sageuniversity.edu.in | 📱 +91 98765 00000</p>
+  <p style="margin-top: 15px;">© 2026 SAGE University Bhopal.</p>
+  <p>Made with ❤️ for new students of our
